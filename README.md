@@ -4,8 +4,7 @@ An interactive Git simulator for TUM's Seminar Interdisziplinäres Arbeiten. The
 
 ## Run locally
 
-Double-click `index.html` to open the simulator in your browser. Keep `index.html`, `style.css`, and the `js` folder together. The simulator runs offline and needs no installation or local server. To host it on GitHub Pages, place those files in the selected publishing directory.
-
+Double-click `index.html` to open the simulator in your browser. Keep `index.html`, `style.css`, and the `js` folder together. The simulator runs offline and needs no installation or local server.
 ## Use the simulator
 
 In the Terminal, choose a Git command from **Git-Befehl** and click **Ausführen** to run it. Use `git add button.css` to stage the change, then use the commit, push, or pull command as directed.
