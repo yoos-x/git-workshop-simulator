@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Workshop Simulator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./js/scenario.js"></script>
+  <script defer src="./js/git.js"></script>
+  <script defer src="./js/views.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8v8m10-8c0 5-10 2-10 8"/><circle cx="7" cy="5" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="7" cy="19" r="3"/></svg></span>
+      <span>TUM <span class="course">/ Seminar Interdisziplinäres Arbeiten / Git Workshop</span></span>
+      <label class="session" for="exercise">Übung</label>
+      <select id="exercise" aria-label="Übung auswählen">
+        <option value="normal">1 · Grundübung</option>
+        <option value="conflict">2 · Merge Conflict</option>
+      </select>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="dashboard">
+      <div class="dashboard-column">
+        <section class="panel tasks" aria-labelledby="tasks-title">
+          <div class="heading"><h2 id="tasks-title">Tasks</h2><span id="progress-label" class="badge" aria-live="polite"></span></div>
+          <div class="meter" aria-hidden="true"><span id="progress-bar"></span></div>
+          <h3 id="scenario-title"></h3>
+          <p id="scenario-description"></p>
+          <ol id="task-list"></ol>
+          <div class="tools hint-row">
+            <button id="hint" type="button" aria-expanded="false" aria-controls="hint-text">Tipp anzeigen</button>
+            <p id="hint-text" hidden></p>
+          </div>
+          <div id="host-question" hidden>
+            <strong>Frage an die Runde</strong>
+            <p id="host-question-text"></p>
+          </div>
+          <div id="retry" hidden>
+            <p>Git konnte beide Versionen automatisch zusammenführen. Starte diese Übung erneut, um einen Merge Conflict aufzulösen.</p>
+            <button type="button" id="retry-exercise">Diese Übung neu starten</button>
+          </div>
+          <div id="prediction" hidden>
+            <label for="guess">Was passiert beim Pull?</label>
+            <select id="guess">
+              <option value="">Antwort auswählen</option>
+              <option value="auto">Git führt beide Änderungen automatisch zusammen.</option>
+              <option value="conflict">Git meldet einen Merge Conflict.</option>
+            </select>
+            <button type="button" id="predict">Vorhersage abgeben</button>
+          </div>
+        </section>
+        <section class="panel status" aria-label="Repository">
+          <div class="repository-views" role="group" aria-label="Repository-Ansicht">
+            <button type="button" data-repository-view="status" aria-pressed="true" aria-controls="status-view">Git Status</button>
+            <button type="button" data-repository-view="branch" aria-pressed="false" aria-controls="branch-diagram">Branch-Diagramm</button>
+          </div>
+          <div id="status-view">
+            <span class="badge sync" id="sync"></span>
+            <dl id="status-fields" aria-live="polite"></dl>
+          </div>
+          <div id="branch-diagram" hidden></div>
+        </section>
+      </div>
+      <div class="dashboard-column">
+        <section class="panel visualization" aria-labelledby="code-title">
+          <h2 id="code-title">Code</h2>
+          <div id="snapshot-controls">
+            <label for="snapshot">Version</label>
+            <select id="snapshot"></select>
+          </div>
+          <div id="workflow"></div>
+          <div id="stage-note" hidden>
+            <p role="status">Die Änderung liegt in der Staging Area. Commit speichert diese Fassung.</p>
+            <button type="button" id="show-stage">Staging Area anzeigen</button>
+          </div>
+          <fieldset id="resolution" hidden>
+            <legend>Welche Version möchtest du behalten?</legend>
+            <label><input type="radio" name="side" value="local"> Deine Version</label>
+            <label><input type="radio" name="side" value="remote"> Version deines Teams</label>
+            <button id="merge" type="button" class="primary" disabled>Merge abschließen</button>
+          </fieldset>
+        </section>
+        <section class="panel terminal" aria-labelledby="terminal-title">
+          <div class="heading"><h2 id="terminal-title"><span aria-hidden="true">&gt;_</span> Terminal</h2><span class="terminal-name">workshop-site</span></div>
+          <div id="history" role="log" tabindex="0" aria-label="Verlauf"></div>
+          <form id="command-form">
+            <label for="command">Git-Befehl</label>
+            <div class="command-controls">
+              <select id="command">
+                <option value="stage">git add button.css</option>
+                <option value="commit">git commit -m &quot;Button aktualisieren&quot;</option>
+                <option value="push">git push origin main</option>
+                <option value="pull">git pull origin main</option>
+              </select>
+              <button type="submit">Ausführen</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+    <footer>Seminar Interdisziplinäres Arbeiten <span>Simuliertes Repository</span></footer>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <h2 id="reset-title">Beide Übungen zurücksetzen?</h2>
+      <p id="reset-description">Der Fortschritt und der Verlauf beider Übungen werden gelöscht.</p>
+      <div class="tools">
+        <button value="cancel" autofocus>Abbrechen</button>
+        <button value="reset" class="primary">Zurücksetzen</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
