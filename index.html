@@ -91,7 +91,8 @@
           <form id="command-form">
             <label for="command">Git-Befehl</label>
             <div class="command-controls">
-              <select id="command">
+              <select id="command" required>
+                <option value="" disabled selected>Befehl auswählen</option>
                 <option value="stage">git add button.css</option>
                 <option value="commit">git commit -m &quot;Button aktualisieren&quot;</option>
                 <option value="push">git push origin main</option>

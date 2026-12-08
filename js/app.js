@@ -4,13 +4,37 @@
   const { createState, execute, inspect, editProperty, resolve } = workshopGit;
   const { $, renderTasks, renderStatus, renderBranchDiagram, renderCode, renderTerminal } = workshopViews;
   const sessions = new Map();
+  const commandMenu = $('command');
+  const [commandPlaceholder, ...commandOptions] = commandMenu.options;
+
+  function shuffleCommands(exercise) {
+    const steps = workshopScenarios.exercises[exercise].steps;
+    const solution = steps.filter(step => commandOptions.some(option => option.value === step));
+    const options = [...commandOptions];
+    do {
+      for (let index = options.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [options[index], options[other]] = [options[other], options[index]];
+      }
+    } while (options.filter(option => solution.includes(option.value))
+      .every((option, index) => option.value === solution[index]));
+    return options;
+  }
 
   function newSession(exercise) {
-    return { state: createState(exercise), repositoryView: 'status', selected: 'working', choice: '', showHint: false };
+    return {
+      state: createState(exercise), repositoryView: 'status', selected: 'working',
+      choice: '', showHint: false, commandOptions: shuffleCommands(exercise),
+    };
   }
 
   let session = newSession($('exercise').value);
   sessions.set(session.state.exercise, session);
+
+  function renderCommandMenu() {
+    commandMenu.replaceChildren(commandPlaceholder, ...session.commandOptions);
+    commandMenu.value = '';
+  }
 
   function renderRepositoryView() {
     const showStatus = session.repositoryView === 'status';
@@ -46,7 +70,7 @@
     if (!sessions.has(exercise)) sessions.set(exercise, newSession(exercise));
     session = sessions.get(exercise);
     $('guess').value = '';
-    $('command').selectedIndex = 0;
+    renderCommandMenu();
     render();
   });
 
@@ -55,7 +79,7 @@
     sessions.set(exercise, session);
     $('exercise').value = exercise;
     $('guess').value = '';
-    $('command').selectedIndex = 0;
+    renderCommandMenu();
     render();
   }
 
@@ -162,5 +186,6 @@
     $('snapshot').focus({ preventScroll: true });
   });
 
+  renderCommandMenu();
   render();
 })();
