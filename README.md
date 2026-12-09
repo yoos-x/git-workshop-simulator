@@ -1,6 +1,7 @@
 # Git Workshop Simulator
 
 An interactive Git simulator for TUM's Seminar Interdisziplinäres Arbeiten. The exercises use German instructions and keep Git terms in English.
+Bei der Entwicklung des Quellcodes wurde ChatGPT unterstützend eingesetzt.
 
 ## Run locally
 
