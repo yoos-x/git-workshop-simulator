@@ -22,12 +22,12 @@ const workshopScenarios = (() => {
     tasks,
     exercises: {
       normal: {
-        title: '1 · Grundübung',
+        title: '1. Grundübung',
         description: 'Ändere die Farbe des Buttons auf green. Dein Team fügt danach einen gelben Rahmen hinzu.',
         steps: ['edit', 'stage', 'commit', 'push', 'pull'],
       },
       conflict: {
-        title: '2 · Merge Conflict',
+        title: '2. Merge Conflict',
         description: 'Ändere dieselbe Farbe wie dein Team. Deine Version soll green sein, die Version deines Teams purple.',
         steps: ['edit', 'stage', 'commit', 'predict', 'pull', 'resolve'],
       },
