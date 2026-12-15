@@ -1,31 +1,46 @@
 # Git Workshop Simulator
 
-An interactive Git simulator for TUM's Seminar Interdisziplinäres Arbeiten. The exercises use German instructions and keep Git terms in English.
-Bei der Entwicklung des Quellcodes wurde ChatGPT unterstützend eingesetzt.
+The Git Workshop Simulator is an interactive web application designed to illustrate fundamental concepts of version control with Git.
+It was developed as part of the seminar “Interdisziplinäres Arbeiten” at the Technical University of Munich (TUM) in the winter semester 2026/27. 
+The exercise instructions are provided in German, while Git terminology is retained in English.
 
-## Run locally
+## Features
 
-Double-click `index.html` to open the simulator in your browser. Keep `index.html`, `style.css`, and the `js` folder together. The simulator runs offline and needs no installation or local server.
-## Use the simulator
+- Simulation of basic Git operations (`git add`, `git commit`, `git push` and `git pull`)
+- Visualization of the working directory, staging area and repository
+- Graphical representation of commit history
+- Simulation and resolution of merge conflicts
+- Real-time preview of code changes
 
-In the Terminal, choose a Git command from **Git-Befehl** and click **Ausführen** to run it. Use `git add button.css` to stage the change, then use the commit, push, or pull command as directed.
+## Workshop Materials
 
-Select an exercise at the top. In **Code**, click the value next to `background-color` and choose `blue`, `green`, or `purple`. Use the `padding` dropdown to change the button size. Both controls edit the simulated `button.css` in the Working Directory, and the preview updates immediately. The **Version** selector lets you inspect the Working Directory, Staging Area, or a commit. Switch from **Git Status** to **Branch-Diagramm** in the repository panel to see commit relationships and branch pointers. Click a commit to select its code and button preview in **Code**.
+The accompanying worksheet provides the exercises, discussion questions and an overview of the user interface.
 
-- **Grundübung**. Choose `green`, then run **Stage**, **Commit**, and **Push**. A teammate adds a yellow border (`4px solid #ffd54f`) and publishes that commit. Run **Pull** and confirm the button is still green and now has a yellow border.
-- **Merge Conflict**. Choose `green`, then run **Stage** and **Commit**. A teammate publishes a `purple` change based on the same initial commit. Make a prediction under **Tasks**, then run **Pull**. Compare both versions and their previews in **Code**, choose either version, and click **Merge abschließen** to create a local merge commit.
+[Git-Aufgabenblatt (PDF)](./Git-Aufgabenblatt.pdf)
 
-To see how Stage works, choose `green`, run **Stage**, then choose `purple` before committing. Git Status shows both changes. Commit records `green`, and the Working Directory stays `purple`. Restore `green` in the Working Directory before pulling.
+## Technical Requirements and Execution
 
-Switching exercises keeps each exercise's progress during the current page session. Click **Reset** and confirm with **Zurücksetzen** to clear both exercises and return to the first one. If both sides end up with the same color in the conflict exercise, Git merges automatically. Use **Diese Übung neu starten** to retry that exercise and practice resolving a conflict.
+The application is implemented using HTML, CSS and JavaScript.
+It runs locally in a modern web browser without requiring a Git installation.
 
-## Source code
+After downloading and extracting the repository, the application can be launched by opening `index.html` in a web browser.
 
-| File | Responsibility |
-| --- | --- |
-| `index.html` | Four-panel layout, exercise selector, visualization controls, and Git actions |
-| `style.css` | Dashboard, code differences, preview, and branch diagram styles |
-| `js/scenario.js` | Initial values, color options, exercises, tasks, and hints |
-| `js/git.js` | Working Directory and Staging Area snapshots, history, teammate commits, Pull, and conflict resolution |
-| `js/views.js` | Tasks, Git Status, visualization views, and Terminal output |
-| `js/app.js` | Exercise sessions, interactions, and reset |
+## Project Structure
+
+| File | Description |
+|---|---|
+| `index.html` | Structure of the user interface |
+| `style.css` | Visual styling and layout |
+| `js/scenario.js` | Definition of exercise scenarios, tasks and hints |
+| `js/git.js` | Simulation of Git operations and repository states |
+| `js/views.js` | Rendering of application states and visualizations |
+| `js/app.js` | Application logic and user interaction handling |
+
+## Scope and Limitations
+
+The simulator implements a simplified model of selected Git operations for educational purposes. 
+All operations are simulated locally in the browser without interacting with an actual Git repository or remote server.
+
+## Acknowledgements
+
+ChatGPT was used to support the development of the source code.
