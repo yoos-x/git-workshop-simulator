@@ -1,7 +1,9 @@
 # Git Workshop Simulator
 
 The Git Workshop Simulator is an interactive web application designed to illustrate fundamental concepts of version control with Git.
+
 It was developed as part of the seminar “Interdisziplinäres Arbeiten” at the Technical University of Munich (TUM) in the winter semester 2026/27. 
+
 The exercise instructions are provided in German, while Git terminology is retained in English.
 
 ## Features
